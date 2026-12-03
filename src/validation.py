@@ -9,6 +9,16 @@ KEYS = {"dim_product": ["product_id"], "dim_warehouse": ["warehouse_id"],
         "dim_supplier": ["supplier_id"], "purchase_line": ["po_line_id"],
         "sales_line": ["order_line_id"], "procurement_event": ["event_id"],
         "opening_inventory": PAIR, "inventory_daily": GRAIN}
+FIELDS = {
+    "dim_product": "category standard_cost active_from supplier_id",
+    "dim_supplier": "name default_lead_days",
+    "dim_warehouse": "region",
+    "opening_inventory": "opening_qty",
+    "inventory_daily": "on_hand_qty on_order_qty backorder_qty",
+    "procurement_event": "po_line_id stage event_ts actor_role",
+    "purchase_line": "product_id warehouse_id supplier_id order_date promised_date ordered_qty receipt_date received_qty",
+    "sales_line": "product_id warehouse_id order_date promised_date ordered_qty delivered_date delivered_qty",
+}
 ROLES = {"requested": "requester", "approved": "approver", "ordered": "buyer",
          "received": "receiving"}
 
@@ -22,6 +32,8 @@ def validate(directory: Path) -> dict:
     tables = {name: pd.read_csv(directory / f"{name}.csv") for name in KEYS}
     for name, frame in tables.items():
         key = KEYS[name]
+        missing = set(key + FIELDS[name].split()).difference(frame.columns)
+        require(not missing, f"{name}: missing columns {sorted(missing)}")
         require(len(frame) > 0 and not frame.duplicated(key).any(), f"{name}: empty or duplicate keys")
         required = frame.drop(columns=["receipt_date", "delivered_date"], errors="ignore")
         require(not required.isna().any().any(), f"{name}: missing required value")
@@ -34,9 +46,10 @@ def validate(directory: Path) -> dict:
             require(pd.api.types.is_integer_dtype(values) and values.ge(0).all(),
                     f"{name}.{col}: expected nonnegative integers")
         for col in frame.filter(regex=r"(_date|active_from)$"):
-            require(frame[col].dropna().str.fullmatch(r"\d{4}-\d{2}-\d{2}").all(),
+            require(frame[col].dropna().astype(str).str.fullmatch(r"\d{4}-\d{2}-\d{2}").all(),
                     f"{name}.{col}: invalid date format")
             pd.to_datetime(frame[col], format="%Y-%m-%d", errors="raise")
+    require(tables["dim_product"].active_from.le("2025-01-01").all(), "expected full-year active products")
     require(tables["dim_product"].standard_cost.gt(0).all(), "invalid standard cost")
     require(tables["dim_supplier"].default_lead_days.gt(0).all(), "invalid lead time")
     po, sales = tables["purchase_line"], tables["sales_line"]
