@@ -6,3 +6,7 @@
 - Use promise date for fulfillment and supplier commitment cohorts. Use snapshot date for inventory and request date for procurement cycles. Apply the warehouse and product category filters at their fact grain. Limit supplier filtering to purchase-based views.
 - Start on Wednesday, December 2. Preserve checkpoint sequence and the 2/2/2/2/5/5/4 hour planning allowances. Target release Tuesday, December 8. These allowances describe planned effort.
 - The private repository stores project artifacts. The original specification is available locally under the ignored reference directory. Human approval and portfolio review remain attributable only to an actual reviewer.
+
+## Synthetic scenario assumptions
+
+Sales order dates are weighted toward the final quarter. Supplier V03 has four additional simulated transit days. Receipts enter stock before daily shipments. Eligible sales lines wait in readiness order until stock is available, then close on the first shipment. Short receipts and deliveries close the outstanding commitment. There are no inventory adjustments, transfers or pre-year open orders. These are generation assumptions for later analysis.

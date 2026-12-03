@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "rows": {
+    "dim_product": 100,
+    "dim_warehouse": 3,
+    "dim_supplier": 12,
+    "purchase_line": 1500,
+    "sales_line": 8000,
+    "procurement_event": 5956,
+    "opening_inventory": 300,
+    "inventory_daily": 109500
+  },
+  "as_of": "2025-12-31",
+  "daily_balances_checked_per_measure": 109500,
+  "opening_units": 11939,
+  "received_units": 47656,
+  "shipped_units": 39287,
+  "closing_units": 20308,
+  "closing_open_purchase_units": 1355,
+  "closing_open_sales_units": 3549,
+  "status": "pass",
+  "sha256": {
+    "dim_product.csv": "2b58234ad1eaa050a2f852355076c920f3166e34fb7555bfae5a586f62d98cb4",
+    "dim_supplier.csv": "611273b1fd9d7a76a223af07ab1e3772ba0545f7afe6acf67f27ec2aee9a7c25",
+    "dim_warehouse.csv": "3f99ee68751395ee2b61ed1f9a995741c241c8f0a594793479c7b39c33322e68",
+    "inventory_daily.csv": "52a96e1875e9a3f29e66e38a546464e44090d7f1eca4ac686347baa8a3605e95",
+    "opening_inventory.csv": "4d982e22ce8aff1906ced536198418df6e8bc83cb4eb4873fb1700ab58e36d61",
+    "procurement_event.csv": "15cd829ffe5ce12719293be17e0aa5eb9c6b219846370a695c412db91f132fba",
+    "purchase_line.csv": "0e51cdcb87be91c0368c86e79a4427f233c0820ecace233505a0c39767c05f27",
+    "sales_line.csv": "47976803f105b3a00e3b78a32e0df8746c2c69cd67b9eb5aae9adac7bbe99aac"
+  }
+}

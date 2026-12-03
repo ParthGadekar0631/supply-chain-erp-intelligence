@@ -1,0 +1,3 @@
+po_line_id,product_id,warehouse_id,supplier_id,order_date,promised_date,ordered_qty,receipt_date,received_qty
+PO1,P1,W1,V1,2025-01-02,2025-01-04,6,2025-01-04,5
+PO2,P1,W1,V1,2025-12-28,2025-12-30,7,,0
