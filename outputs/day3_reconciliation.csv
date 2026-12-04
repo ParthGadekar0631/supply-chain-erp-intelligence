@@ -1,0 +1,3 @@
+start,cutoff,warehouse,completed,otif_lines,overdue_sales,received,on_time_receipts,overdue_purchases,otif_pct,supplier_on_time_pct
+2025-01-01,2025-12-31,All,7316,3191,578,1456,523,3,43.61673045379989,35.92032967032967
+2025-11-01,2025-11-30,W1,248,122,67,36,9,1,49.193548387096776,25.0

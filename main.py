@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+
+import duckdb
+from src.models import build
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -18,6 +21,8 @@ def report(directory: Path, seed: int) -> dict:
 
 def run(command: str, root: Path, seed: int) -> dict:
     dest = root / "raw" / f"seed-{seed}"
+    if command == "build":
+        return build(dest, root / "models" / f"seed-{seed}.duckdb")
     if command == "validate":
         return report(dest, seed)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -37,11 +42,11 @@ def run(command: str, root: Path, seed: int) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["generate", "validate"])
+    parser.add_argument("command", choices=["generate", "validate", "build"])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     args = parser.parse_args()
     try:
         print(json.dumps(run(args.command, args.data_dir, args.seed), indent=2))
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, duckdb.Error) as exc:
         parser.exit(1, f"{args.command} failed: {exc}\n")

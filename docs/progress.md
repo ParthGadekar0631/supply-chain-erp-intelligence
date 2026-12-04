@@ -25,3 +25,11 @@ Implemented generation and independent CSV validation in src/generation.py and s
 Ran python -m pytest -q against a hand-authored case with short closures and open lines. Four tests passed, including detection of an intermediate one-unit error in each balance measure. Counts and SHA-256 digests are in outputs/seed42_validation.json. Generated inputs remain local.
 
 **Review:** Check closing units against opening, receipts and shipments in the report. Inspect how a short receipt closes the full open purchase commitment in the fixture. No technical blocker. Next checkpoint builds typed DuckDB staging and marts and reconciles open and completed lines.
+
+## Day 3 — December 4
+
+Built typed staging tables, a 365-day calendar and four DuckDB marts. Each sales or purchase view exposes one row per line, and procurement stages are aggregated before joining purchase attributes. Historical cutoff functions hide subsequent receipts and deliveries. The inventory mart exposes closing value, position and stockout flags at daily grain. Rolling demand and scenario controls are scheduled for Day 4.
+
+Ran `python main.py build --seed 42`. Source counts and distinct keys reconciled for 8,000 fulfillment rows, 1,500 supplier rows, 1,500 procurement cycles and 109,500 daily inventory rows. Ran `python -m pytest -q` with Python 3.11.6 and DuckDB 1.4.4. All eight tests passed after normalizing the hand-authored fixture line endings. Tests cover early, exact, late, partial, open and due-today cases, historical visibility and empty denominators.
+
+**Review:** Open outputs/day3_reconciliation.csv. For November commitments at W1, divide 122 OTIF lines by 248 completed lines (49.19%) and nine on-time receipts by 36 received lines (25%). Check that the 67 overdue sales lines and one overdue PO line are reported separately. The CSV-based test also reconciles the full year across all warehouses. Next checkpoint implements the preceding-30-day inventory window, days of supply and scenario comparisons.
