@@ -26,6 +26,7 @@ def build(raw: Path, target: Path) -> dict:
             for table in KEYS:
                 db.execute(f"DROP VIEW raw_{table}")
             db.execute((SQL / "marts.sql").read_text(encoding="utf-8"))
+            db.execute((SQL / "inventory.sql").read_text(encoding="utf-8"))
             for mart, source in MARTS.items():
                 keys = ", ".join(KEYS[source])
                 rows, unique = db.execute(

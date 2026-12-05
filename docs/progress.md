@@ -33,3 +33,13 @@ Built typed staging tables, a 365-day calendar and four DuckDB marts. Each sales
 Ran `python main.py build --seed 42`. Source counts and distinct keys reconciled for 8,000 fulfillment rows, 1,500 supplier rows, 1,500 procurement cycles and 109,500 daily inventory rows. Ran `python -m pytest -q` with Python 3.11.6 and DuckDB 1.4.4. All eight tests passed after normalizing the hand-authored fixture line endings. Tests cover early, exact, late, partial, open and due-today cases, historical visibility and empty denominators.
 
 **Review:** Open outputs/day3_reconciliation.csv. For November commitments at W1, divide 122 OTIF lines by 248 completed lines (49.19%) and nine on-time receipts by 36 received lines (25%). Check that the 67 overdue sales lines and one overdue PO line are reported separately. The CSV-based test also reconciles the full year across all warehouses. Next checkpoint implements the preceding-30-day inventory window, days of supply and scenario comparisons.
+
+## Day 4 — December 5
+
+Implemented the inventory risk mart and parameterized scenario in sql/inventory.sql and the CSV export in src/scenario.py. A trailing calendar window includes zero-order days and excludes the snapshot day. Supplier lead history is weighted per received line and includes receipts through the snapshot date. Excess units above 60 days of positive demand and zero-demand stock are available separately.
+
+Ran `python main.py build --seed 42` and `python main.py scenario --output outputs/day4_scenario.csv`. On December 31, the baseline flagged 99 of 300 eligible positions. Raising safety stock from 10 to 20 units at the observed lead time flagged 114, adding 15 and removing zero. An independent pandas calculation using raw sales, purchases, product assignments and closing snapshots matched both flags on all 300 positions. These are planning recommendations in synthetic data.
+
+Ran `python -m pytest -q`: 11 passed. Inventory tests cover the 30-day boundary, same-day exclusion, incomplete history, zero demand, same-day supplier receipts, default lead time, equality at the reorder threshold and scenario parameter changes.
+
+**Review:** Open outputs/day4_scenario.csv and filter product P005 at warehouse W3. Its inventory position is 28 units; the baseline reorder point is 18.16 and the alternative is 28.16. Verify the flag changes when the threshold crosses the position. Next checkpoint builds the four dashboard pages, filtered export, process maps and FRD.

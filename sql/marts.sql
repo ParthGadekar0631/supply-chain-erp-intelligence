@@ -40,13 +40,6 @@ SELECT * FROM fulfillment_at(DATE '2025-12-31');
 CREATE VIEW mart_supplier AS
 SELECT * FROM supplier_at(DATE '2025-12-31');
 
-CREATE VIEW mart_inventory AS
-SELECT i.*, p.category, p.standard_cost, p.supplier_id,
-       on_hand_qty = 0 AS stockout,
-       on_hand_qty * standard_cost AS inventory_value,
-       on_hand_qty + on_order_qty - backorder_qty AS inventory_position
-FROM inventory_daily i JOIN dim_product p USING (product_id);
-
 CREATE MACRO procurement_at(cutoff) AS TABLE
 WITH stages AS (
     SELECT po_line_id,

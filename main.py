@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import json
+from datetime import date
 
 import duckdb
 from src.models import build
+from src.scenario import export_scenario
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -42,11 +44,21 @@ def run(command: str, root: Path, seed: int) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["generate", "validate", "build"])
+    parser.add_argument("command", choices=["generate", "validate", "build", "scenario"])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--as-of", type=date.fromisoformat, default=date(2025, 12, 31))
+    parser.add_argument("--safety-stock", type=int, default=20)
+    parser.add_argument("--lead-multiplier", type=float, default=1.0)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
-        print(json.dumps(run(args.command, args.data_dir, args.seed), indent=2))
+        if args.command == "scenario":
+            database = args.data_dir / "models" / f"seed-{args.seed}.duckdb"
+            output = args.output or args.data_dir / "exports" / f"seed-{args.seed}-scenario.csv"
+            result = export_scenario(database, output, args.as_of, args.safety_stock, args.lead_multiplier)
+        else:
+            result = run(args.command, args.data_dir, args.seed)
+        print(json.dumps(result, indent=2))
     except (OSError, ValueError, KeyError, TypeError, duckdb.Error) as exc:
         parser.exit(1, f"{args.command} failed: {exc}\n")
