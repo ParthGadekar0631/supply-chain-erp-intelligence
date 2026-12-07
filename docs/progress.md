@@ -49,3 +49,9 @@ Ran `python -m pytest -q`: 11 passed. Inventory tests cover the 30-day boundary,
 Delivered the four-page Streamlit dashboard, filtered CSV downloads, AS-IS and TO-BE maps and functional requirements. Ran `python main.py all --seed 42` and `python -m pytest -q` (12 passed). The January fixture matched all four overview metrics. A Chromium session exercised the global and supplier filters, switched the inventory list to 100 W1 positions, and captured four screenshots. November W1 displayed 49.19% OTIF and 67 overdue sales lines. The downloaded fulfillment CSV contained all 193 displayed exceptions and its ordered IDs matched an independent sales query.
 
 **Review:** Select November 2025 and W1, download the overview exceptions and trace a PO from the supplier scorecard to procurement. Review the proposed rejection and short-receipt branches. The user requested the remaining validation and release checkpoints on December 6.
+
+## Day 6 — completed early December 6
+
+Ran the acceptance cases in docs/UAT.md and traced all six requirements in docs/RTM.csv. Reviewed rejection and delayed-receipt branches as design walkthroughs. Delivered the impact/effort backlog and one-page business case. sql/findings.sql and three small CSVs quantify W1 stockout exposure, supplier delays and excess stock. Independent raw CSV calculations matched all six warehouse-month counts, twelve supplier summaries and three category excess-value totals. The year-end scenario export matched the committed reference file.
+
+**Review:** Confirm the proposed buyer and approver responsibilities, reproduce one finding and inspect its source records. Stakeholder sign-off remains pending. Next checkpoint is release verification from a new GitHub clone.

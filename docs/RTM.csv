@@ -1,0 +1,7 @@
+requirement,owner,priority,implementation,verification,evidence,status
+SC-01,Supply chain manager,Must,Executive overview and fulfillment_at,U01 U02,tests/test_dashboard.py and outputs/day3_reconciliation.csv,Pass
+SC-02,Procurement lead,Must,Supplier scorecard and supplier_at,U03 U08,tests/test_models.py and outputs/supplier_delays.csv,Pass
+SC-03,Warehouse supervisor,Must,mart_inventory and inventory page,U04,tests/test_inventory.py and sql/inventory.sql,Pass
+SC-04,Supply chain manager,Must,inventory_scenario and scenario controls,U05 U06,tests/test_inventory.py and outputs/day4_scenario.csv,Pass
+SC-05,Business analyst,Must,Procurement page and approval design,U07 U08,docs/process_maps.md and docs/FRD.md,Pass - design walkthrough
+SC-06,Business analyst,Must,Source validation and deterministic CSV outputs,U02 U09 U10,tests/test_source_validation.py and outputs/seed42_validation.json,Pass
