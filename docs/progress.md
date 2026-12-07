@@ -43,3 +43,9 @@ Ran `python main.py build --seed 42` and `python main.py scenario --output outpu
 Ran `python -m pytest -q`: 11 passed. Inventory tests cover the 30-day boundary, same-day exclusion, incomplete history, zero demand, same-day supplier receipts, default lead time, equality at the reorder threshold and scenario parameter changes.
 
 **Review:** Open outputs/day4_scenario.csv and filter product P005 at warehouse W3. Its inventory position is 28 units; the baseline reorder point is 18.16 and the alternative is 28.16. Verify the flag changes when the threshold crosses the position. Next checkpoint builds the four dashboard pages, filtered export, process maps and FRD.
+
+## Day 5 — December 6
+
+Delivered the four-page Streamlit dashboard, filtered CSV downloads, AS-IS and TO-BE maps and functional requirements. Ran `python main.py all --seed 42` and `python -m pytest -q` (12 passed). The January fixture matched all four overview metrics. A Chromium session exercised the global and supplier filters, switched the inventory list to 100 W1 positions, and captured four screenshots. November W1 displayed 49.19% OTIF and 67 overdue sales lines. The downloaded fulfillment CSV contained all 193 displayed exceptions and its ordered IDs matched an independent sales query.
+
+**Review:** Select November 2025 and W1, download the overview exceptions and trace a PO from the supplier scorecard to procurement. Review the proposed rejection and short-receipt branches. The user requested the remaining validation and release checkpoints on December 6.

@@ -23,6 +23,12 @@ def report(directory: Path, seed: int) -> dict:
 
 def run(command: str, root: Path, seed: int) -> dict:
     dest = root / "raw" / f"seed-{seed}"
+    if command == "all":
+        quality = run("generate", root, seed)
+        model = run("build", root, seed)
+        scenario = export_scenario(Path(model["database"]), root / "exports" / f"seed-{seed}-scenario.csv",
+                                   date(2025, 12, 31), 20, 1.0)
+        return {"validation": quality, "model": model, "scenario": scenario}
     if command == "build":
         return build(dest, root / "models" / f"seed-{seed}.duckdb")
     if command == "validate":
@@ -44,7 +50,7 @@ def run(command: str, root: Path, seed: int) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["generate", "validate", "build", "scenario"])
+    parser.add_argument("command", choices=["all", "generate", "validate", "build", "scenario"])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--as-of", type=date.fromisoformat, default=date(2025, 12, 31))

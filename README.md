@@ -2,7 +2,7 @@
 
 A fictional distributor needs to explain missed deliveries and decide which products to replenish across three warehouses. This independent portfolio project will connect purchase, sales and inventory records in a read-only analytical model.
 
-**Current milestone:** Day 4 inventory risk and replenishment scenarios verified. Follow the [delivery log](docs/progress.md) for tested commands and results.
+**Current milestone:** Day 5 operational dashboard and procurement workflow. Follow the [delivery log](docs/progress.md) for tested commands and results.
 
 The planned pipeline generates synthetic CSVs with Python and pandas, validates daily inventory movements, and builds DuckDB marts. A four-page Streamlit and Plotly dashboard will read those marts and export filtered exceptions. A business analysis case study will trace the proposed purchasing workflow to acceptance tests.
 
@@ -50,3 +50,16 @@ python main.py scenario --seed 42 --as-of 2025-12-31 --safety-stock 20 --lead-mu
 The command exports all SKU/warehouse positions for the selected date to `data/exports/seed-42-scenario.csv`. Use `--output` to choose a different CSV. The baseline uses 10 safety-stock units and mean lead days per received line for the preferred supplier through the snapshot date, falling back to the supplier default. A multiplier of 1.5 models lead times 50% longer; safety stock is an absolute unit count. The scenario keeps observed demand and inventory fixed.
 
 In the [December 31 sample](outputs/day4_scenario.csv), increasing safety stock from 10 to 20 units adds 15 reorder recommendations across 300 positions. The first 30 snapshot dates have insufficient demand history and blank reorder flags. A full window with zero demand has blank days of supply and a reorder point equal to safety stock.
+
+## Run the dashboard
+
+From the active Python environment, run `python main.py all --seed 42` to generate, validate, build and export the reference scenario. Then launch the dashboard with `streamlit run app.py`. Use the sidebar to choose the reporting month, warehouse and product category. Supplier selection applies on the two purchasing pages. Each detail table has a CSV download.
+
+| Page | Decision |
+|---|---|
+| Executive overview | Inspect daily stockouts and drill into late, short or overdue sales lines. |
+| Supplier scorecard | Compare receipt lead times, on-time performance and purchasing exceptions. |
+| Inventory & reorder | Change safety stock or lead time and inspect baseline and alternative flags side by side. |
+| Procurement process | Trace approval and receipt times for the selected request cohort. |
+
+See the [functional requirements](docs/FRD.md), [workflow maps](docs/process_maps.md) and [dashboard screenshots](outputs/screenshots/).

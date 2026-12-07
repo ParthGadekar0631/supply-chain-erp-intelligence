@@ -25,3 +25,7 @@ Owners below are assumed roles in the fictional distributor. All six requirement
 - [x] Linked six core requirements to named roles and verifiable outcomes.
 - [x] Specified grains, eligibility, snapshot cutoff and replenishment assumptions.
 - [ ] Human review of scope and owner assumptions. Formal stakeholder approval has not been recorded.
+
+## Operational review
+
+The manager starts with a warehouse and month, reviews daily stockouts and fulfillment exceptions, then checks supplier receipt performance and month-end replenishment decisions. The buyer and receiving supervisor use request and receipt timestamps to locate delays. Proposed rejection, approval and overdue follow-up controls are specified in the [functional requirements](FRD.md) and [process maps](process_maps.md).
