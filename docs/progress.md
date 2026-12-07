@@ -61,3 +61,23 @@ Ran the acceptance cases in docs/UAT.md and traced all six requirements in docs/
 Verified the code from a new GitHub checkout with a separate environment installed from requirements.txt. Two independent seed-42 builds produced identical source digests and scenario CSVs. All 12 pytest cases passed. Verified W1 November closing value independently at $260,107.85. Published the release evidence, executive brief and timed demo. The accelerated schedule was requested by the user. Operational findings describe synthetic data, and process approval was evaluated by walkthrough.
 
 **Human portfolio review:** Open the dashboard, inspect two records behind each major KPI, reproduce one measure and review all six requirements before using the project on a resume. No human approval has been recorded.
+
+## December 7 — PDF plan audit and scheduled Day 6 rerun
+
+Reviewed release v1.0.0 (b072c38) against the seven exit deliverables on page 6, six acceptance requirements on page 5 and release checklist on page 8.
+
+| PDF checkpoint | Evidence and disposition |
+|---|---|
+| 1. Scope and requirements | BRD, KPI glossary, stakeholder roles and data contract present. The BRD records formal scope and owner approval as pending human review. |
+| 2. Data generation | Seed 42 rebuilt into data/audit-dec07. Eight source hashes and the full validation report matched the release reference. All 109,500 daily balances reconciled for each measure. |
+| 3. SQL marts | Four marts rebuilt with distinct keys and source counts. Cutoff and fulfillment reconciliation tests passed. |
+| 4. Inventory scenario | All 300 year-end positions matched the reference CSV. Raising safety stock from 10 to 20 at lead multiplier 1.0 added 15 flags (99 to 114), with zero removed. |
+| 5. Dashboard and workflows | Exercised all four pages and filters in Chromium. November W1 showed 49.19% OTIF and 67 open overdue lines. Downloaded all 193 displayed exceptions and matched their IDs and order to independent sales SQL. BRD, FRD, both maps and four screenshots present. |
+| 6. Validation and BA pack | Re-executed the fixture, dashboard, model and seeded reconciliation suite, examined the ten UAT cases and checked the six RTM rows. Re-ran all three findings queries against today's rebuild. All rows matched the published CSVs. Business case and impact/effort matrix present. |
+| 7. Release and portfolio | Verified published GitHub release and tag v1.0.0. The December 6 fresh-clone evidence, executive brief, demo and portfolio evidence are in the repository. The PDF's personal review gate remains open. |
+
+**Today's commands and results.** `python main.py all --seed 42 --data-dir data/audit-dec07`, `python main.py validate --seed 42 --data-dir data/audit-dec07` and `python -m pytest -q` succeeded. All 12 tests passed in 9.54 seconds. U01, U03, U04, U06 and U09 have fixture evidence. U02 was repeated in the browser. U05 and U10 matched the released seed-42 baseline. For U07, tracing the proposed rejection branch ended at logged closure before PO issuance. For U08, PO00583 was open on its November 5 promise date, overdue on November 6 and closed seven days late on November 12.
+
+**Decision evidence.** W1 had 791 stockout days out of 3,000 in November (26.37%). V03 had 122 late receipts among 122 received commitments, plus two open overdue. At year-end 52 Parts positions had $250,065.97 in excess stock at standard cost under the 60-day proxy. These are synthetic observations. The business case proposes a pilot to measure service and financial outcomes.
+
+**Human review:** Review scope and assumed owners in the BRD. Before resume use, inspect two source records per important KPI, reproduce one metric independently, and review all six requirements and their evidence.
