@@ -1,15 +1,27 @@
 # Enterprise Supply Chain & ERP Intelligence
 
-A fictional distributor needs to explain missed deliveries and decide which products to replenish across three warehouses. This independent portfolio project will connect purchase, sales and inventory records in a read-only analytical model.
+A fictional distributor needs to explain missed deliveries and decide which products to replenish across three warehouses. This independent portfolio project connects purchase, sales and inventory records in a read-only analytical model.
 
-**Current milestone:** Day 5 operational dashboard and procurement workflow. Follow the [delivery log](docs/progress.md) for tested commands and results.
+**Current milestone:** Released MVP v1.0.0. Follow the [delivery log](docs/progress.md) for tested commands and results.
 
-The planned pipeline generates synthetic CSVs with Python and pandas, validates daily inventory movements, and builds DuckDB marts. A four-page Streamlit and Plotly dashboard will read those marts and export filtered exceptions. A business analysis case study will trace the proposed purchasing workflow to acceptance tests.
+The pipeline generates synthetic CSVs with Python and pandas, validates daily inventory movements, and builds DuckDB marts. A four-page Streamlit and Plotly dashboard reads those marts and exports filtered exceptions. A business analysis case study traces the proposed purchasing workflow to acceptance tests.
 
 - [Project charter and requirements](docs/BRD.md)
 - [Business questions and KPI definitions](docs/kpis.md)
 - [Source data contract](docs/data_dictionary.md)
 - [Modeling decisions](docs/decisions.md)
+
+## Release evidence
+
+![November W1 service and inventory dashboard](outputs/screenshots/overview.png)
+
+In November, W1 fulfilled 122 of 248 completed lines on time and in full. Its 67 open overdue lines form a separate follow-up queue. At year-end, increasing safety stock from 10 to 20 units flagged 15 additional SKU/warehouse positions across the network.
+
+- [Executive brief](docs/executive_brief.md) and [three operational findings](docs/findings.md)
+- [Two-and-a-half-minute demo](docs/demo.md) and [one-page business case](docs/business_case.md)
+- [Release test results](outputs/test_summary.md), [requirements traceability](docs/RTM.csv) and [acceptance cases](docs/UAT.md)
+
+All records are synthetic. The dashboard is read-only. Scenario flags estimate review workload; savings and service improvements require a pilot. Human portfolio review remains pending.
 
 ## Reproduce the source data
 

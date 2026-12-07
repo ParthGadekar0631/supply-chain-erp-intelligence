@@ -55,3 +55,9 @@ Delivered the four-page Streamlit dashboard, filtered CSV downloads, AS-IS and T
 Ran the acceptance cases in docs/UAT.md and traced all six requirements in docs/RTM.csv. Reviewed rejection and delayed-receipt branches as design walkthroughs. Delivered the impact/effort backlog and one-page business case. sql/findings.sql and three small CSVs quantify W1 stockout exposure, supplier delays and excess stock. Independent raw CSV calculations matched all six warehouse-month counts, twelve supplier summaries and three category excess-value totals. The year-end scenario export matched the committed reference file.
 
 **Review:** Confirm the proposed buyer and approver responsibilities, reproduce one finding and inspect its source records. Stakeholder sign-off remains pending. Next checkpoint is release verification from a new GitHub clone.
+
+## Day 7 — released early December 6
+
+Verified the code from a new GitHub checkout with a separate environment installed from requirements.txt. Two independent seed-42 builds produced identical source digests and scenario CSVs. All 12 pytest cases passed. Verified W1 November closing value independently at $260,107.85. Published the release evidence, executive brief and timed demo. The accelerated schedule was requested by the user. Operational findings describe synthetic data, and process approval was evaluated by walkthrough.
+
+**Human portfolio review:** Open the dashboard, inspect two records behind each major KPI, reproduce one measure and review all six requirements before using the project on a resume. No human approval has been recorded.
