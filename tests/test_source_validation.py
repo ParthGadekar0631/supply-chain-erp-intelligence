@@ -19,3 +19,16 @@ def test_intermediate_balance_corruption(sources, column):
     df.to_csv(path, index=False)
     with pytest.raises(ValueError, match=column):
         validate(sources)
+
+def test_all_receipts_open(sources):
+    po = pd.read_csv(sources / "purchase_line.csv")
+    po["receipt_date"] = None
+    po["received_qty"] = 0
+    po.to_csv(sources / "purchase_line.csv", index=False)
+    events = pd.read_csv(sources / "procurement_event.csv")
+    events[events.stage != "received"].to_csv(sources / "procurement_event.csv", index=False)
+    inv = pd.read_csv(sources / "inventory_daily.csv")
+    inv.loc[inv.snapshot_date >= "2025-01-04", "on_hand_qty"] -= 5
+    inv.loc[inv.snapshot_date >= "2025-01-04", "on_order_qty"] += 6
+    inv.to_csv(sources / "inventory_daily.csv", index=False)
+    assert validate(sources)["closing_open_purchase_units"] == 13

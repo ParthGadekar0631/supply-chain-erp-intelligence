@@ -60,8 +60,9 @@ def validate(directory: Path) -> dict:
                 and lines.promised_date.ge(lines.order_date).all(), "invalid order or promise date")
         require(lines.ordered_qty.gt(0).all() and lines[units].le(lines.ordered_qty).all()
                 and closed.equals(lines[units].gt(0)), f"invalid {units} or missing {stamp}")
-        require(lines.loc[closed, stamp].ge(lines.loc[closed, "order_date"]).all()
-                and lines.loc[closed, stamp].le("2025-12-31").all(), f"invalid {stamp}")
+        actual_dates = lines.loc[closed, stamp].astype(str)
+        require(actual_dates.ge(lines.loc[closed, "order_date"]).all()
+                and actual_dates.le("2025-12-31").all(), f"invalid {stamp}")
     events = tables["procurement_event"]
     require(events.po_line_id.isin(po.po_line_id).all()
             and events.stage.map(ROLES).eq(events.actor_role).all(), "invalid procurement event")
@@ -72,10 +73,11 @@ def validate(directory: Path) -> dict:
     require((stages.requested <= stages.approved).all() and (stages.approved <= stages.ordered).all()
             and stages.ordered.dt.strftime("%Y-%m-%d").eq(dates.order_date).all(),
             "missing or out-of-sequence procurement stages")
+    received = pd.to_datetime(stages.received, utc=True)
     closed = dates.receipt_date.notna()
-    require(stages.received.notna().equals(closed)
-            and stages.received[closed].dt.strftime("%Y-%m-%d").eq(dates.receipt_date[closed]).all()
-            and (stages.received[closed] >= stages.ordered[closed]).all(), "receipt event mismatch")
+    require(received.notna().equals(closed)
+            and received[closed].dt.strftime("%Y-%m-%d").eq(dates.receipt_date[closed]).all()
+            and (received[closed] >= stages.ordered[closed]).all(), "receipt event mismatch")
 
     calendar = pd.date_range("2025-01-01", "2025-12-31").strftime("%Y-%m-%d")
     pairs = pd.MultiIndex.from_product([tables["dim_product"].product_id,
