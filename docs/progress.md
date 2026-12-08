@@ -81,3 +81,7 @@ Reviewed release v1.0.0 (b072c38) against the seven exit deliverables on page 6,
 **Decision evidence.** W1 had 791 stockout days out of 3,000 in November (26.37%). V03 had 122 late receipts among 122 received commitments, plus two open overdue. At year-end 52 Parts positions had $250,065.97 in excess stock at standard cost under the 60-day proxy. These are synthetic observations. The business case proposes a pilot to measure service and financial outcomes.
 
 **Human review:** Review scope and assumed owners in the BRD. Before resume use, inspect two source records per important KPI, reproduce one metric independently, and review all six requirements and their evidence.
+
+## December 8 — final release checkpoint
+
+Completed the PDF Day 7 checklist and published patch v1.0.1. The full-build scenario controls and all-open receipt validation each received a regression fix. A new GitHub clone passed 14 tests, two deterministic builds, independent reconciliations across 36 warehouse-months and the three findings checks. Browser navigation and the filtered download also passed. See [final diagnostics](../outputs/test_summary.md). Human scope and portfolio sign-off remain open.

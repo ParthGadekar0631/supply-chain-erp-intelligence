@@ -13,3 +13,15 @@ Executed December 6, 2026 on Windows with CPython 3.11.6. Cloned the private Git
 | Workflow acceptance | Document walkthrough passed rejection and overdue-receipt cases. No transactional approval or real user sign-off was tested. |
 
 [Requirements traceability](../docs/RTM.csv) · [Acceptance details](../docs/UAT.md) · [Synthetic source report](seed42_validation.json)
+
+## December 8 final release diagnostics — v1.0.1
+
+A fresh GitHub clone at dbfdc04 used an isolated Python 3.11 environment installed from requirements.txt. All 42 installed packages passed the dependency check. Two separate invocations of `python main.py all --seed 42` reproduced the release validation report, all eight input digests and the scenario CSV. The complete suite reported **14 passed in 32.55 seconds**.
+
+- Compared sales and supplier eligibility, successes and overdue counts against independent raw-CSV calculations for all 36 warehouse/month combinations. Zero differences. Stockout day counts, observation counts and final-date dollar valuations also matched for every combination.
+- Recomputed all three findings exports. Every row matched. All 109,500 inventory rows passed their three balance checks. Across 300 year-end positions, the alternative safety stock added 15 flags and cleared zero.
+- A Chromium session exercised the four dashboard pages, global filters, supplier selection, inventory list and CSV download. All 193 downloaded November W1 fulfillment exception IDs matched independent SQL in order.
+- Checked local links in README, docs and outputs Markdown files. The RTM, UAT, workflows, business case, executive brief, demo and screenshots are available for human review.
+- Corrected two parameter edge cases exposed during diagnostics. The full build now forwards the chosen scenario date, safety stock, lead multiplier and output path. Validation now accepts a valid all-open purchase cohort with zero receipt events. Each fix has a regression test.
+
+The release demonstrates a read-only synthetic portfolio project. Formal scope approval and the PDF's personal review before resume use remain with the reviewer.

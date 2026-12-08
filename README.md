@@ -2,7 +2,7 @@
 
 A fictional distributor needs to explain missed deliveries and decide which products to replenish across three warehouses. This independent portfolio project connects purchase, sales and inventory records in a read-only analytical model.
 
-**Current milestone:** Released MVP v1.0.0. Follow the [delivery log](docs/progress.md) for tested commands and results.
+**Current milestone:** Released MVP v1.0.1. Follow the [delivery log](docs/progress.md) for tested commands and results.
 
 The pipeline generates synthetic CSVs with Python and pandas, validates daily inventory movements, and builds DuckDB marts. A four-page Streamlit and Plotly dashboard reads those marts and exports filtered exceptions. A business analysis case study traces the proposed purchasing workflow to acceptance tests.
 
